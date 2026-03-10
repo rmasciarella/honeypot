@@ -157,21 +157,21 @@ export function HeaderClient({
             <div className="flex items-center gap-2 lg:min-w-[210px] lg:justify-end">
               <button
                 type="button"
-                className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/82 md:w-auto md:gap-2 md:px-4 md:text-[10px] md:uppercase md:tracking-[0.12em]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/82 md:h-10 md:w-auto md:gap-1.5 md:px-3.5 md:text-[10px] md:uppercase md:tracking-[0.12em]"
                 onClick={() => setIsSearchOpen(true)}
                 aria-label="Search"
               >
-                <span className="h-[18px] w-[18px] shrink-0">
+                <span className="h-4 w-4 shrink-0">
                   <SearchIcon />
                 </span>
                 <span className="hidden md:inline">Search</span>
               </button>
               <Link
                 href="/cart"
-                className="inline-flex h-12 min-w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] px-3 text-white md:min-w-0 md:gap-2 md:px-4 md:text-[10px] md:uppercase md:tracking-[0.12em]"
+                className="inline-flex h-10 min-w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] px-2.5 text-white md:min-w-0 md:gap-1.5 md:px-3.5 md:text-[10px] md:uppercase md:tracking-[0.12em]"
                 aria-label={`Cart with ${itemCount} items`}
               >
-                <span className="h-[18px] w-[18px] shrink-0">
+                <span className="h-4 w-4 shrink-0">
                   <CartIcon />
                 </span>
                 <span className="hidden md:inline">Cart</span>
