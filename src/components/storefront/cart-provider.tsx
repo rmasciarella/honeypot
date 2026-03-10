@@ -11,6 +11,9 @@ import {
 const STORAGE_KEY = "honeypot-cart";
 const EMPTY_CART: CartLine[] = [];
 
+let cachedRaw: string | null = null;
+let cachedItems: CartLine[] = EMPTY_CART;
+
 export interface CartProduct {
   handle: string;
   title: string;
@@ -44,12 +47,22 @@ function readStoredCart() {
   const raw = window.localStorage.getItem(STORAGE_KEY);
 
   if (!raw) {
+    cachedRaw = null;
+    cachedItems = EMPTY_CART;
     return EMPTY_CART;
   }
 
+  if (raw === cachedRaw) {
+    return cachedItems;
+  }
+
   try {
-    return JSON.parse(raw) as CartLine[];
+    cachedRaw = raw;
+    cachedItems = JSON.parse(raw) as CartLine[];
+    return cachedItems;
   } catch {
+    cachedRaw = null;
+    cachedItems = EMPTY_CART;
     return EMPTY_CART;
   }
 }
