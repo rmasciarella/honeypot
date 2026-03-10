@@ -3,6 +3,8 @@ import Stripe from "stripe";
 
 import { formatStripeAmount, getStripe } from "@/lib/stripe";
 
+export const runtime = "nodejs";
+
 function logCheckoutEvent(session: Stripe.Checkout.Session) {
   console.info("stripe.checkout.completed", {
     sessionId: session.id,

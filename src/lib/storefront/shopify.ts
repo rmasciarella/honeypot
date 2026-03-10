@@ -7,8 +7,11 @@ import {
   type CollectionDefinition,
   type StorefrontProduct,
 } from "@/lib/storefront/catalog";
+import catalogSnapshot from "@/lib/storefront/catalog-snapshot.json";
 
 const SHOP_BASE_URL = "https://honeypotlasvegas.myshopify.com";
+const SHOPIFY_TIMEOUT_MS = 12000;
+const SHOPIFY_RETRY_COUNT = 2;
 
 interface ShopifyProduct {
   handle: string;
@@ -97,18 +100,55 @@ function normalizeProduct(
 }
 
 async function fetchJson<T>(path: string): Promise<T> {
-  const response = await fetch(`${SHOP_BASE_URL}${path}`, {
-    next: { revalidate: 3600 },
-    headers: {
-      Accept: "application/json",
-    },
-  });
+  let lastError: unknown;
 
-  if (!response.ok) {
-    throw new Error(`Failed to fetch ${path}: ${response.status}`);
+  for (let attempt = 1; attempt <= SHOPIFY_RETRY_COUNT; attempt += 1) {
+    try {
+      const response = await fetch(`${SHOP_BASE_URL}${path}`, {
+        next: { revalidate: 3600 },
+        headers: {
+          Accept: "application/json",
+        },
+        signal: AbortSignal.timeout(SHOPIFY_TIMEOUT_MS),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Failed to fetch ${path}: ${response.status}`);
+      }
+
+      return (await response.json()) as T;
+    } catch (error) {
+      lastError = error;
+
+      if (attempt < SHOPIFY_RETRY_COUNT) {
+        await new Promise((resolve) => setTimeout(resolve, attempt * 400));
+      }
+    }
   }
 
-  return (await response.json()) as T;
+  throw lastError;
+}
+
+function cloneProducts(products: StorefrontProduct[]) {
+  return products.map((product) => ({
+    ...product,
+    imageUrls: [...product.imageUrls],
+    collectionSlugs: [...product.collectionSlugs],
+  }));
+}
+
+function getSnapshotProducts() {
+  return cloneProducts(catalogSnapshot as StorefrontProduct[]);
+}
+
+function getSnapshotCollectionProducts(slug: string) {
+  const products = getSnapshotProducts();
+
+  if (slug === "all") {
+    return products;
+  }
+
+  return products.filter((product) => product.collectionSlugs.includes(slug));
 }
 
 const fetchProductsForCollection = cache(async (slug: string) => {
@@ -119,12 +159,19 @@ const fetchProductsForCollection = cache(async (slug: string) => {
 });
 
 export const getAllProducts = cache(async () => {
-  const collectionProducts = await Promise.all(
-    categoryNavigation.map(async (collection) => ({
-      slug: collection.slug,
-      products: await fetchProductsForCollection(collection.slug),
-    })),
-  );
+  let collectionProducts: Array<{ slug: string; products: StorefrontProduct[] }>;
+
+  try {
+    collectionProducts = await Promise.all(
+      categoryNavigation.map(async (collection) => ({
+        slug: collection.slug,
+        products: await fetchProductsForCollection(collection.slug),
+      })),
+    );
+  } catch (error) {
+    console.warn("storefront.catalog.fallback_snapshot", error);
+    return getSnapshotProducts();
+  }
 
   const productMap = new Map<string, StorefrontProduct>();
 
@@ -152,7 +199,12 @@ export const getCollectionProducts = cache(async (slug: string) => {
     return getAllProducts();
   }
 
-  return fetchProductsForCollection(slug);
+  try {
+    return await fetchProductsForCollection(slug);
+  } catch (error) {
+    console.warn("storefront.collection.fallback_snapshot", { slug, error });
+    return getSnapshotCollectionProducts(slug);
+  }
 });
 
 export async function getCollectionPageData(slug: string) {

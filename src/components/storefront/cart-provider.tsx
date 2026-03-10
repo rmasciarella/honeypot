@@ -9,6 +9,7 @@ import {
 } from "react";
 
 const STORAGE_KEY = "honeypot-cart";
+const EMPTY_CART: CartLine[] = [];
 
 export interface CartProduct {
   handle: string;
@@ -37,20 +38,24 @@ const CartContext = createContext<CartContextValue | null>(null);
 
 function readStoredCart() {
   if (typeof window === "undefined") {
-    return [];
+    return EMPTY_CART;
   }
 
   const raw = window.localStorage.getItem(STORAGE_KEY);
 
   if (!raw) {
-    return [];
+    return EMPTY_CART;
   }
 
   try {
     return JSON.parse(raw) as CartLine[];
   } catch {
-    return [];
+    return EMPTY_CART;
   }
+}
+
+function getServerCartSnapshot() {
+  return EMPTY_CART;
 }
 
 function writeStoredCart(items: CartLine[]) {
@@ -77,7 +82,11 @@ function subscribe(callback: () => void) {
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const items = useSyncExternalStore(subscribe, readStoredCart, () => []);
+  const items = useSyncExternalStore(
+    subscribe,
+    readStoredCart,
+    getServerCartSnapshot,
+  );
 
   const value = useMemo<CartContextValue>(() => {
     return {

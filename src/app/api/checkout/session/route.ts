@@ -3,6 +3,8 @@ import { NextResponse } from "next/server";
 import { getStripe, resolveAppUrl } from "@/lib/stripe";
 import { getAllProducts } from "@/lib/storefront";
 
+export const runtime = "nodejs";
+
 interface CheckoutRequestBody {
   items?: Array<{
     handle?: string;

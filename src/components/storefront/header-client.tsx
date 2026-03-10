@@ -47,7 +47,7 @@ export function HeaderClient({
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[rgba(10,10,15,0.82)] backdrop-blur-2xl">
+      <header className="sticky top-0 z-50 border-b border-white/8 bg-[rgba(10,10,15,0.74)] backdrop-blur-2xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
@@ -59,7 +59,7 @@ export function HeaderClient({
               ☰
             </button>
             <Link href="/" className="group flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-[radial-gradient(circle_at_30%_30%,rgba(212,168,83,0.45),transparent_45%),rgba(255,255,255,0.04)] text-[var(--color-gold)] shadow-[0_0_40px_rgba(124,58,237,0.18)] transition group-hover:scale-[1.02]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-[radial-gradient(circle_at_30%_30%,rgba(212,168,83,0.45),transparent_45%),rgba(255,255,255,0.03)] text-[var(--color-gold)] shadow-[0_0_40px_rgba(124,58,237,0.14)] transition group-hover:scale-[1.02]">
                 ✦
               </div>
               <div>
@@ -73,7 +73,7 @@ export function HeaderClient({
             </Link>
           </div>
 
-          <nav className="hidden items-center gap-5 text-xs uppercase tracking-[0.24em] text-white/68 md:flex">
+          <nav className="hidden items-center gap-4 text-[11px] uppercase tracking-[0.2em] text-white/62 lg:flex">
             {collections.slice(0, 6).map((collection) => (
               <Link
                 key={collection.slug}
@@ -88,14 +88,14 @@ export function HeaderClient({
           <div className="flex items-center gap-2">
             <button
               type="button"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/10 bg-white/5 px-4 text-sm uppercase tracking-[0.18em] text-white/78 transition hover:border-[var(--color-amethyst)]/40 hover:bg-white/10"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/10 bg-white/5 px-4 text-[11px] uppercase tracking-[0.18em] text-white/78 transition hover:border-[var(--color-amethyst)]/40 hover:bg-white/10"
               onClick={() => setIsSearchOpen(true)}
             >
               Search
             </button>
             <Link
               href="/cart"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 text-sm uppercase tracking-[0.18em] text-white transition hover:border-[var(--color-gold)]/40 hover:bg-white/10"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 text-[11px] uppercase tracking-[0.18em] text-white transition hover:border-[var(--color-gold)]/40 hover:bg-white/10"
               aria-label={`Cart with ${itemCount} items`}
             >
               Cart
@@ -126,7 +126,7 @@ export function HeaderClient({
                 <Link
                   key={collection.slug}
                   href={`/collections/${collection.slug}`}
-                  className="rounded-[24px] border border-white/10 bg-white/5 px-5 py-4 text-base uppercase tracking-[0.2em] text-white/80"
+                  className="rounded-[24px] border border-white/10 bg-white/5 px-5 py-4 text-sm uppercase tracking-[0.2em] text-white/80"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {collection.title}
@@ -171,37 +171,50 @@ export function HeaderClient({
             </label>
 
             <div className="mt-6 grid gap-3">
-              {filteredItems.map((item) => (
-                <Link
-                  key={item.handle}
-                  href={`/products/${item.handle}`}
-                  className="flex items-center gap-4 rounded-[24px] border border-white/10 bg-white/5 p-3 transition hover:border-[var(--color-gold)]/35 hover:bg-white/8"
-                  onClick={() => setIsSearchOpen(false)}
-                >
-                  <div className="relative h-16 w-16 overflow-hidden rounded-[18px] border border-white/10 bg-black/30">
-                    {item.imageUrl ? (
-                      <Image
-                        src={item.imageUrl}
-                        alt={item.title}
-                        fill
-                        className="object-cover"
-                        sizes="64px"
-                      />
-                    ) : null}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-heading text-2xl text-white">
-                      {item.title}
+              {filteredItems.length > 0 ? (
+                filteredItems.map((item) => (
+                  <Link
+                    key={item.handle}
+                    href={`/products/${item.handle}`}
+                    className="flex items-center gap-4 rounded-[24px] border border-white/10 bg-white/5 p-3 transition hover:border-[var(--color-gold)]/35 hover:bg-white/8"
+                    onClick={() => setIsSearchOpen(false)}
+                  >
+                    <div className="relative h-16 w-16 overflow-hidden rounded-[18px] border border-white/10 bg-black/30">
+                      {item.imageUrl ? (
+                        <Image
+                          src={item.imageUrl}
+                          alt={item.title}
+                          fill
+                          className="object-cover"
+                          sizes="64px"
+                        />
+                      ) : null}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-heading text-[1.6rem] text-white">
+                        {item.title}
+                      </p>
+                      <p className="text-xs uppercase tracking-[0.24em] text-white/48">
+                        {item.collectionTitle}
+                      </p>
+                    </div>
+                    <p className="text-sm uppercase tracking-[0.18em] text-[var(--color-gold)]">
+                      {item.priceLabel}
                     </p>
-                    <p className="text-xs uppercase tracking-[0.24em] text-white/48">
-                      {item.collectionTitle}
-                    </p>
-                  </div>
-                  <p className="text-sm uppercase tracking-[0.18em] text-[var(--color-gold)]">
-                    {item.priceLabel}
+                  </Link>
+                ))
+              ) : (
+                <div className="rounded-[24px] border border-dashed border-white/10 bg-white/4 p-6 text-center">
+                  <p className="text-[11px] uppercase tracking-[0.28em] text-[var(--color-gold)]">
+                    {query.trim().length > 0 ? "No matches" : "Ready to search"}
                   </p>
-                </Link>
-              ))}
+                  <p className="mt-3 text-sm leading-7 text-white/62">
+                    {query.trim().length > 0
+                      ? "Try a collection name like candles, herbs, or bracelets."
+                      : "Search by stone, ritual oil, candle, herb, or collection."}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>

@@ -7,9 +7,11 @@ import { useCart, type CartProduct } from "./cart-provider";
 export function AddToCartButton({
   product,
   fullWidth = false,
+  compact = false,
 }: {
   product: CartProduct;
   fullWidth?: boolean;
+  compact?: boolean;
 }) {
   const { addItem } = useCart();
   const [justAdded, setJustAdded] = useState(false);
@@ -33,8 +35,12 @@ export function AddToCartButton({
         addItem(product);
         setJustAdded(true);
       }}
-      className={`inline-flex min-h-11 items-center justify-center rounded-full border px-5 py-3 text-sm font-semibold uppercase tracking-[0.22em] transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${
+      className={`inline-flex min-h-11 items-center justify-center rounded-full border font-semibold uppercase transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${
         fullWidth ? "w-full" : ""
+      } ${
+        compact
+          ? "px-3 py-2 text-[11px] tracking-[0.18em]"
+          : "px-5 py-3 text-sm tracking-[0.22em]"
       } ${
         justAdded
           ? "border-emerald-400/50 bg-emerald-400/15 text-white"

@@ -19,17 +19,55 @@ function SectionHeading({
   description: string;
 }) {
   return (
-    <div className="max-w-3xl space-y-4">
-      <p className="text-xs uppercase tracking-[0.34em] text-[var(--color-gold)]">
-        {eyebrow}
-      </p>
-      <h2 className="font-heading text-[clamp(2.5rem,6vw,4.6rem)] leading-[0.95] text-white">
+    <div className="max-w-3xl space-y-3">
+      <p className="eyebrow-label">{eyebrow}</p>
+      <h2 className="font-heading text-[clamp(2rem,4vw,3.4rem)] leading-[0.96] text-white">
         {title}
       </h2>
-      <p className="max-w-[65ch] text-base leading-8 text-white/68">
+      <p className="max-w-[62ch] text-base leading-7 text-white/66">
         {description}
       </p>
     </div>
+  );
+}
+
+function CollectionSpotlight({
+  slug,
+  title,
+  eyebrow,
+  blurb,
+  accent,
+  spotlight,
+  count,
+  featured = false,
+}: CollectionDefinition & { count: number; featured?: boolean }) {
+  return (
+    <Link
+      href={`/collections/${slug}`}
+      className={`group relative overflow-hidden rounded-[28px] border border-white/8 bg-[rgba(255,255,255,0.03)] p-6 transition duration-300 hover:-translate-y-1 hover:border-[var(--color-gold)]/25 ${
+        featured ? "md:col-span-2" : ""
+      }`}
+    >
+      <div className="absolute inset-0 opacity-85" style={{ background: accent }} />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,11,16,0.3),rgba(12,11,16,0.95))]" />
+      <div className="relative flex h-full flex-col justify-between gap-10">
+        <div className="space-y-4">
+          <div className="flex items-center justify-between gap-4">
+            <p className="text-[11px] uppercase tracking-[0.3em] text-[var(--color-gold)]">
+              {eyebrow}
+            </p>
+            <span className="rounded-full border border-white/10 bg-black/15 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-white/74">
+              {count} items
+            </span>
+          </div>
+          <h3 className="font-heading text-[clamp(2rem,3vw,2.8rem)] leading-[0.96] text-white">
+            {title}
+          </h3>
+          <p className="max-w-xl text-sm leading-7 text-white/72">{blurb}</p>
+        </div>
+        <p className="max-w-xl text-sm leading-7 text-white/78">{spotlight}</p>
+      </div>
+    </Link>
   );
 }
 
@@ -40,26 +78,34 @@ export function HomePage({
   featuredProducts: StorefrontProduct[];
   collectionStats: Array<CollectionDefinition & { count: number }>;
 }) {
+  const leadingCollections = collectionStats.filter(
+    (collection) =>
+      collection.slug === "bracelet" ||
+      collection.slug === "ritual-oils" ||
+      collection.slug === "herbs" ||
+      collection.slug === "selenite" ||
+      collection.slug === "candles" ||
+      collection.slug === "books",
+  );
+
   return (
     <main>
-      <section className="relative isolate overflow-hidden border-b border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(124,58,237,0.24),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(212,168,83,0.18),transparent_26%),linear-gradient(180deg,#0a0a0f_0%,#181121_46%,#0a0a0f_100%)]" />
-        <div className="absolute left-[8%] top-16 h-52 w-52 rounded-full bg-[rgba(124,58,237,0.14)] blur-[120px]" />
-        <div className="absolute bottom-10 right-[10%] h-64 w-64 rounded-full bg-[rgba(212,168,83,0.12)] blur-[130px]" />
-
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1.05fr,0.95fr] lg:px-8 lg:py-28">
+      <section className="border-b border-white/8">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.02fr,0.98fr] lg:px-8 lg:py-14">
           <div className="space-y-8">
             <div className="space-y-5">
-              <p className="text-xs uppercase tracking-[0.36em] text-white/56">
-                Modern Next.js Rebuild
-              </p>
-              <h1 className="max-w-5xl font-heading text-[clamp(4rem,11vw,8.5rem)] leading-[0.86] text-white">
-                {storeInfo.heroTitle}
+              <p className="eyebrow-label">Las Vegas crystal boutique</p>
+              <h1 className="max-w-4xl font-heading text-[clamp(2.8rem,5.8vw,4.9rem)] leading-[0.94] text-white">
+                Ritual objects, gemstones, oils, and gifts laid out like a real
+                shop.
               </h1>
-              <p className="max-w-2xl text-lg leading-8 text-white/72">
-                {storeInfo.heroSubtitle}
+              <p className="max-w-2xl text-base leading-7 text-white/68 sm:text-lg sm:leading-8">
+                The original store has strong inventory but weak structure. This
+                version narrows the message, foregrounds the products, and gives the
+                homepage a clear retail rhythm instead of stacked promo panels.
               </p>
             </div>
+
             <div className="flex flex-wrap gap-4">
               <Link
                 href="/collections/bracelet"
@@ -69,59 +115,75 @@ export function HomePage({
               </Link>
               <Link
                 href="/collections/all"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/10 bg-white/5 px-7 text-sm uppercase tracking-[0.2em] text-white transition hover:border-[var(--color-amethyst)]/40 hover:bg-white/10"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/10 bg-white/5 px-7 text-sm uppercase tracking-[0.2em] text-white transition hover:border-[var(--color-amethyst)]/35 hover:bg-white/10"
               >
-                Browse All
+                Browse Everything
               </Link>
             </div>
+
             <div className="grid gap-4 sm:grid-cols-3">
               {[
-                "Real inventory sourced from the existing Shopify storefront",
-                "Collection-first merchandising instead of a generic theme shell",
-                "Cart, search, and mobile browsing rebuilt with proper interaction design",
-              ].map((item, index) => (
-                <article
-                  key={item}
-                  className="rounded-[24px] border border-white/10 bg-white/5 p-4 text-sm leading-7 text-white/70"
-                  style={{ animationDelay: `${index * 120}ms` }}
-                >
-                  {item}
+                { label: "Live catalog", value: "355 pages generated from the current inventory" },
+                { label: "Best entry", value: "Bracelets, oils, and herbs lead the experience" },
+                { label: "Store-first", value: "1417 S. Main St with local pickup and in-store energy" },
+              ].map((item) => (
+                <article key={item.label} className="surface-card rounded-[24px] p-5">
+                  <p className="text-[11px] uppercase tracking-[0.26em] text-[var(--color-gold)]">
+                    {item.label}
+                  </p>
+                  <p className="mt-3 text-sm leading-7 text-white/72">{item.value}</p>
                 </article>
               ))}
             </div>
           </div>
 
-          <div className="rounded-[34px] border border-white/10 bg-[linear-gradient(180deg,rgba(20,20,25,0.95),rgba(10,10,15,0.98))] p-6 shadow-[0_30px_120px_rgba(0,0,0,0.35)]">
-            <div className="grid gap-5 sm:grid-cols-[0.75fr,1fr]">
-              <div className="relative min-h-[300px] overflow-hidden rounded-[26px] border border-white/10 bg-black/20">
+          <div className="surface-panel overflow-hidden rounded-[34px]">
+            <div className="grid gap-0 lg:grid-cols-[0.92fr,1.08fr]">
+              <div className="relative min-h-[320px] border-b border-white/8 lg:min-h-full lg:border-b-0 lg:border-r">
                 <Image
                   src={storeInfo.logoImageUrl}
                   alt={storeInfo.name}
                   fill
                   className="object-cover"
-                  sizes="(max-width: 640px) 100vw, 280px"
+                  sizes="(max-width: 1024px) 100vw, 36vw"
                   priority
                 />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(10,10,15,0.8))]" />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,11,16,0.05),rgba(12,11,16,0.8))]" />
               </div>
-              <div className="space-y-5 rounded-[26px] border border-white/10 bg-white/5 p-6">
-                <p className="text-xs uppercase tracking-[0.34em] text-[var(--color-gold)]">
-                  Current store DNA
-                </p>
-                <h2 className="font-heading text-4xl text-white">
-                  {storeInfo.welcomeHeading}
-                </h2>
-                <p className="text-sm leading-7 text-white/66">
-                  {storeInfo.welcomeCopy}
-                </p>
-                <div className="grid gap-3 pt-3 text-sm text-white/70">
-                  {storeInfo.addressLines.map((line) => (
-                    <p key={line}>{line}</p>
-                  ))}
-                  {storeInfo.hours.map((line) => (
-                    <p key={line}>{line}</p>
-                  ))}
-                  <p>Instagram {storeInfo.instagramHandle}</p>
+              <div className="flex flex-col justify-between gap-8 p-7 sm:p-8">
+                <div className="space-y-4">
+                  <p className="eyebrow-label">In-store atmosphere</p>
+                  <h2 className="font-heading text-[clamp(2rem,4vw,3.1rem)] leading-[0.96] text-white">
+                    {storeInfo.welcomeHeading}
+                  </h2>
+                  <p className="text-sm leading-7 text-white/68">
+                    {storeInfo.welcomeCopy}
+                  </p>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <article className="rounded-[22px] border border-white/8 bg-black/15 p-5">
+                    <p className="text-[11px] uppercase tracking-[0.24em] text-[var(--color-gold)]">
+                      Address
+                    </p>
+                    <div className="mt-3 space-y-1 text-sm leading-7 text-white/74">
+                      {storeInfo.addressLines.map((line) => (
+                        <p key={line}>{line}</p>
+                      ))}
+                    </div>
+                  </article>
+                  <article className="rounded-[22px] border border-white/8 bg-black/15 p-5">
+                    <p className="text-[11px] uppercase tracking-[0.24em] text-[var(--color-gold)]">
+                      Hours
+                    </p>
+                    <div className="mt-3 space-y-1 text-sm leading-7 text-white/74">
+                      {storeInfo.hours.map((line) => (
+                        <p key={line}>{line}</p>
+                      ))}
+                    </div>
+                    <p className="mt-3 text-sm text-white/62">
+                      Instagram {storeInfo.instagramHandle}
+                    </p>
+                  </article>
                 </div>
               </div>
             </div>
@@ -129,99 +191,58 @@ export function HomePage({
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Featured on the existing homepage"
-          title="Bracelets lead the storefront, so the rebuild makes them feel intentional."
-          description="The current homepage spotlights bracelets and a welcome message. This version keeps that structure but turns it into a stronger merchandise story, with real product images, cleaner hierarchy, and faster paths into detail pages."
+          eyebrow="Featured products"
+          title="The homepage should sell the inventory immediately."
+          description="The previous version buried the merchandise under oversized display panels. This section keeps the focus on actual purchasable products and lets the visuals do the selling."
         />
-        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {featuredProducts.map((product) => (
             <ProductCard key={product.handle} product={product} />
           ))}
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-[linear-gradient(180deg,rgba(14,14,18,0.96),rgba(8,8,12,0.98))]">
-        <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+      <section className="border-y border-white/8 bg-[linear-gradient(180deg,rgba(18,16,23,0.84),rgba(8,8,11,0.98))]">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Collections"
-            title="The full site map, merchandised like a real store instead of a left-behind theme."
-            description="The Shopify site currently exposes one homepage, a set of collection pages, product details, and a cart. This redesign rebuilds that exact shape while giving each collection clearer character and inventory context."
+            title="The store map needs clear entry points, not a wall of identical blocks."
+            description="These collection panels are condensed and prioritized so the homepage feels like a curated front room. Bracelets take the lead, then ritual oils, herbs, candles, books, and cleansing pieces."
           />
-          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {collectionStats.map((collection) => (
-              <Link
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {leadingCollections.map((collection, index) => (
+              <CollectionSpotlight
                 key={collection.slug}
-                href={`/collections/${collection.slug}`}
-                className="group relative overflow-hidden rounded-[30px] border border-white/10 bg-[linear-gradient(180deg,rgba(20,20,25,0.94),rgba(10,10,15,0.98))] p-7 transition duration-300 hover:-translate-y-1 hover:border-[var(--color-amethyst)]/35"
-              >
-                <div
-                  className="absolute inset-0 opacity-90 transition duration-500 group-hover:scale-[1.02]"
-                  style={{ background: collection.accent }}
-                />
-                <div className="relative space-y-4">
-                  <p className="text-xs uppercase tracking-[0.34em] text-[var(--color-gold)]">
-                    {collection.eyebrow}
-                  </p>
-                  <div className="flex items-end justify-between gap-4">
-                    <h3 className="font-heading text-4xl text-white">
-                      {collection.title}
-                    </h3>
-                    <p className="text-xs uppercase tracking-[0.24em] text-white/58">
-                      {collection.count} items
-                    </p>
-                  </div>
-                  <p className="text-sm leading-7 text-white/66">{collection.blurb}</p>
-                  <p className="text-sm leading-7 text-white/76">{collection.spotlight}</p>
-                </div>
-              </Link>
+                {...collection}
+                count={collection.count}
+                featured={index === 0}
+              />
             ))}
           </div>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-10 px-4 py-24 sm:px-6 lg:grid-cols-[0.95fr,1.05fr] lg:px-8">
-        <div className="space-y-5">
-          <p className="text-xs uppercase tracking-[0.34em] text-[var(--color-gold)]">
-            Visit the shop
-          </p>
-          <h2 className="font-heading text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.95] text-white">
-            The physical store matters, so the new site sells the place too.
-          </h2>
-          <p className="max-w-[65ch] text-base leading-8 text-white/68">
-            The Shopify homepage already includes the real address and operating
-            hours. The new build treats that as part of the brand story rather than
-            burying it inside a default map section.
-          </p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {[
-            {
-              title: "Location",
-              body: storeInfo.addressLines.join(", "),
-            },
-            {
-              title: "Hours",
-              body: storeInfo.hours.join(" · "),
-            },
-            {
-              title: "Instagram",
-              body: storeInfo.instagramHandle,
-            },
-            {
-              title: "Next upgrade",
-              body: "Newsletter capture, checkout integration, and richer product storytelling.",
-            },
-          ].map((item) => (
-            <article
-              key={item.title}
-              className="rounded-[26px] border border-white/10 bg-white/5 p-6 shadow-[0_20px_80px_rgba(0,0,0,0.18)]"
-            >
-              <h3 className="font-heading text-3xl text-white">{item.title}</h3>
-              <p className="mt-3 text-sm leading-7 text-white/66">{item.body}</p>
-            </article>
-          ))}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="grid gap-8 lg:grid-cols-[0.9fr,1.1fr]">
+          <SectionHeading
+            eyebrow="Why this layout works better"
+            title="Less theater, more retail clarity."
+            description="The design system still shows up in the typography, glow, and atmosphere, but the layout now behaves like a storefront: clear hero, direct product entry, smarter category hierarchy, and a calmer frame around the content."
+          />
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              "Hero messaging is shorter and paired with store context instead of another oversized promo block.",
+              "Featured products appear above the fold on desktop and quickly on mobile.",
+              "Collections are grouped by retail importance instead of getting equal visual weight.",
+              "The background and footer are quieter so the merchandise carries more of the page.",
+            ].map((item) => (
+              <article key={item} className="surface-card rounded-[24px] p-5 text-sm leading-7 text-white/72">
+                {item}
+              </article>
+            ))}
+          </div>
         </div>
       </section>
     </main>

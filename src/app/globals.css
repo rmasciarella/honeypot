@@ -13,6 +13,8 @@
   --color-text-muted: #7a7570;
   --color-gold: #d4a853;
   --color-gold-hover: #e8bc61;
+  --color-parchment: #f3e7c8;
+  --color-parchment-deep: #d5bd89;
   --color-amethyst: #7c3aed;
   --color-amethyst-hover: #8b5cf6;
   --color-rose: #f9a8d4;
@@ -30,9 +32,9 @@ body {
 body {
   color: var(--color-text-primary);
   background:
-    radial-gradient(circle at top left, rgba(124, 58, 237, 0.18), transparent 30%),
-    radial-gradient(circle at bottom right, rgba(212, 168, 83, 0.14), transparent 28%),
-    linear-gradient(180deg, #0a0a0f 0%, #09090d 100%);
+    radial-gradient(circle at top left, rgba(124, 58, 237, 0.12), transparent 26%),
+    radial-gradient(circle at 85% 18%, rgba(212, 168, 83, 0.1), transparent 22%),
+    linear-gradient(180deg, #0c0b10 0%, #0b0a0e 38%, #09090d 100%);
   font-family: var(--font-body), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -81,11 +83,11 @@ body::before {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 120px 120px;
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 160px 160px;
   mask-image: radial-gradient(circle at center, black, transparent 88%);
-  opacity: 0.16;
+  opacity: 0.08;
 }
 
 html {
@@ -122,6 +124,57 @@ input {
 
 main section {
   animation: driftIn 620ms var(--ease-out-expo);
+}
+
+.surface-panel {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(
+    180deg,
+    rgba(20, 18, 25, 0.92),
+    rgba(11, 10, 15, 0.98)
+  );
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.22);
+}
+
+.surface-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: 0 14px 50px rgba(0, 0, 0, 0.16);
+}
+
+.eyebrow-label {
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.action-pill {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding-inline: 1rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.clamp-2,
+.clamp-3 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+}
+
+.clamp-2 {
+  -webkit-line-clamp: 2;
+}
+
+.clamp-3 {
+  -webkit-line-clamp: 3;
 }
 
 @media (prefers-reduced-motion: reduce) {
