@@ -1,0 +1,48 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+import { useCart, type CartProduct } from "./cart-provider";
+
+export function AddToCartButton({
+  product,
+  fullWidth = false,
+}: {
+  product: CartProduct;
+  fullWidth?: boolean;
+}) {
+  const { addItem } = useCart();
+  const [justAdded, setJustAdded] = useState(false);
+
+  useEffect(() => {
+    if (!justAdded) {
+      return;
+    }
+
+    const timeout = window.setTimeout(() => {
+      setJustAdded(false);
+    }, 1400);
+
+    return () => window.clearTimeout(timeout);
+  }, [justAdded]);
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        addItem(product);
+        setJustAdded(true);
+      }}
+      className={`inline-flex min-h-11 items-center justify-center rounded-full border px-5 py-3 text-sm font-semibold uppercase tracking-[0.22em] transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${
+        fullWidth ? "w-full" : ""
+      } ${
+        justAdded
+          ? "border-emerald-400/50 bg-emerald-400/15 text-white"
+          : "border-white/10 bg-[var(--color-gold)] text-[var(--color-bg-app)] hover:-translate-y-0.5 hover:bg-[var(--color-gold-hover)]"
+      }`}
+      aria-live="polite"
+    >
+      {justAdded ? "Added" : "Add to Cart"}
+    </button>
+  );
+}
