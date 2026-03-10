@@ -15,7 +15,7 @@ export default async function CheckoutCancelledPage() {
   return (
     <StorefrontShell
       products={allProducts}
-      announcement="Stripe checkout was cancelled before payment confirmation."
+      announcement="Checkout paused. Your cart is still waiting."
     >
       <main className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <section className="rounded-[34px] border border-white/10 bg-[linear-gradient(180deg,rgba(20,20,25,0.96),rgba(10,10,15,0.98))] p-8 sm:p-10">

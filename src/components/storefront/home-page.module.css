@@ -1,0 +1,533 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border-default);
+  padding: 7rem 0 4rem;
+}
+
+.heroOrb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(60px);
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.heroOrbOne {
+  top: -3rem;
+  left: 8%;
+  width: 20rem;
+  height: 20rem;
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+}
+
+.heroOrbTwo {
+  right: 8%;
+  bottom: -4rem;
+  width: 18rem;
+  height: 18rem;
+  background: linear-gradient(135deg, #d4a853, #f5deb3);
+}
+
+.heroOrbThree {
+  left: 48%;
+  top: 22%;
+  width: 12rem;
+  height: 12rem;
+  background: linear-gradient(135deg, rgba(249, 168, 212, 0.6), rgba(124, 58, 237, 0.2));
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+.heroHeading {
+  max-width: 1120px;
+  margin: 1rem auto 0;
+  font-family: var(--font-heading), serif;
+  font-size: clamp(3.2rem, 7.8vw, 6.2rem);
+  line-height: 0.94;
+  color: var(--color-text-primary);
+}
+
+.heroSubtext {
+  max-width: 860px;
+  margin: 1.5rem auto 0;
+  font-size: 1.15rem;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+.heroCtas {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.heroInfoStrip {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .heroInfoStrip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.heroInfoCard {
+  border: 1px solid var(--color-border-default);
+  border-radius: 20px;
+  padding: 1.25rem;
+  background: rgba(20, 20, 25, 0.65);
+  text-align: left;
+}
+
+.heroInfoCardLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-amethyst-light);
+}
+
+.heroInfoCardText {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.atmosphere {
+  padding: 6rem 2rem;
+  background-color: var(--color-bg-surface);
+  border-top: 1px solid var(--color-border-default);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.atmosphereContainer {
+  display: grid;
+  gap: 2rem;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .atmosphereContainer {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: start;
+    gap: 4rem;
+  }
+}
+
+.atmosphereCards {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .atmosphereCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.infoCard {
+  border: 1px solid var(--color-border-default);
+  border-radius: 24px;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.infoCardLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-amethyst-light);
+}
+
+.infoCardText {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+}
+
+.featuredSection {
+  border-top: 1px solid var(--color-border-default);
+  border-bottom: 1px solid var(--color-border-default);
+  background: linear-gradient(180deg, rgba(17, 17, 23, 0.92), rgba(10, 10, 15, 0.98));
+  padding: 5rem 0;
+}
+
+.featuredContainer,
+.collectionsContainer,
+.newsletterContainer {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.sectionHeader {
+  max-width: 860px;
+}
+
+.sectionHeaderCentered {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sectionTitle {
+  margin-top: 0.75rem;
+  font-family: var(--font-heading), serif;
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  line-height: 0.96;
+  color: var(--color-text-primary);
+}
+
+.sectionText {
+  margin-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+}
+
+.productsGrid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .productsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .productsGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.collectionsSection {
+  padding: 6rem 2rem;
+  background-color: var(--color-bg-surface);
+  border-top: 1px solid var(--color-border-default);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.collectionsGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+/* Card 1 - Bracelets: cols 1-3, rows 1-2 */
+.collectionCard:nth-child(1) {
+  grid-column: 1 / 4;
+  grid-row: 1 / 3;
+  background: linear-gradient(135deg, #5B21B6 0%, #7C3AED 50%, #A78BFA 100%);
+}
+
+/* Card 2 - Selenite: cols 4-7, row 1 */
+.collectionCard:nth-child(2) {
+  grid-column: 4 / 7;
+  grid-row: 1 / 2;
+  background: linear-gradient(135deg, #F5F5F4 0%, #E7E5E4 50%, #D6D3D1 100%);
+}
+
+.collectionCard:nth-child(2) .collectionCardTitle {
+  color: #1F2937;
+}
+
+.collectionCard:nth-child(2) .collectionCardDesc {
+  color: #4B5563;
+}
+
+.collectionCard:nth-child(2) .collectionCardLabel {
+  color: #666;
+}
+
+.collectionCard:nth-child(2) .collectionCardCount {
+  color: #666;
+}
+
+/* Card 3 - Ritual Oils: cols 4-5, row 2 */
+.collectionCard:nth-child(3) {
+  grid-column: 4 / 5;
+  grid-row: 2 / 3;
+  background: linear-gradient(135deg, #92400E 0%, #FBBF24 50%, #FCD34D 100%);
+}
+
+.collectionCard:nth-child(3) .collectionCardTitle {
+  color: #1F2937;
+}
+
+.collectionCard:nth-child(3) .collectionCardDesc {
+  color: #4B5563;
+}
+
+.collectionCard:nth-child(3) .collectionCardLabel {
+  color: #666;
+}
+
+.collectionCard:nth-child(3) .collectionCardCount {
+  color: #666;
+}
+
+/* Card 4 - Onyx: cols 5-6, row 2 */
+.collectionCard:nth-child(4) {
+  grid-column: 5 / 6;
+  grid-row: 2 / 3;
+  background: linear-gradient(135deg, #1F2937 0%, #4B5563 50%, #9CA3AF 100%);
+}
+
+/* Card 5 - Herbs: cols 6-7, row 2 */
+.collectionCard:nth-child(5) {
+  grid-column: 6 / 7;
+  grid-row: 2 / 3;
+  background: linear-gradient(135deg, #15803D 0%, #4ADE80 50%, #86EFAC 100%);
+}
+
+.collectionCard:nth-child(5) .collectionCardTitle {
+  color: #1F2937;
+}
+
+.collectionCard:nth-child(5) .collectionCardDesc {
+  color: #4B5563;
+}
+
+.collectionCard:nth-child(5) .collectionCardLabel {
+  color: #666;
+}
+
+.collectionCard:nth-child(5) .collectionCardCount {
+  color: #666;
+}
+
+/* Card 6 - Free Form: cols 4-5 (spanning 2), row 3 — but reference says cols 4-5 row 3 doesn't exist,
+   so we place it in the remaining spot */
+.collectionCard:nth-child(6) {
+  grid-column: 4 / 7;
+  grid-row: 3 / 4;
+  background: linear-gradient(135deg, #EC4899 0%, #F9A8D4 50%, #FBCFE8 100%);
+}
+
+.collectionCard:nth-child(6) .collectionCardTitle {
+  color: #1F2937;
+}
+
+.collectionCard:nth-child(6) .collectionCardDesc {
+  color: #4B5563;
+}
+
+.collectionCard:nth-child(6) .collectionCardLabel {
+  color: #666;
+}
+
+.collectionCard:nth-child(6) .collectionCardCount {
+  color: #666;
+}
+
+.collectionCard {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.collectionCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 15, 0.8) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.collectionCard:hover {
+  transform: translateY(-4px);
+}
+
+.collectionCardContent {
+  position: relative;
+  z-index: 2;
+}
+
+.collectionCardLabel {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.collectionCardTitle {
+  margin-top: 0.5rem;
+  font-family: var(--font-heading), serif;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--color-text-primary);
+}
+
+.collectionCardDesc {
+  display: -webkit-box;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: rgba(184, 176, 200, 0.84);
+}
+
+.collectionCardCount {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.newsletterSection {
+  padding: 6rem 2rem;
+  background-color: var(--color-bg-raised);
+}
+
+.newsletterInner {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.newsletterHeading {
+  font-family: var(--font-heading), serif;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--color-text-primary);
+}
+
+.newsletterText {
+  margin-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+}
+
+.newsletterForm {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.newsletterInput {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: 0.5rem;
+  color: var(--color-text-primary);
+  font-size: 1rem;
+}
+
+.newsletterInput::placeholder {
+  color: var(--color-text-muted);
+}
+
+.newsletterButton {
+  padding: 1rem 2rem;
+  background-color: var(--color-gold);
+  color: #000;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 200ms ease;
+}
+
+.newsletterButton:hover {
+  background-color: var(--color-gold-hover);
+}
+
+.newsletterSocial {
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.newsletterSocial a {
+  color: var(--color-gold);
+  text-decoration: none;
+}
+
+.newsletterSocial a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .collectionsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .collectionCard:nth-child(1),
+  .collectionCard:nth-child(2),
+  .collectionCard:nth-child(3),
+  .collectionCard:nth-child(4),
+  .collectionCard:nth-child(5),
+  .collectionCard:nth-child(6) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .collectionCard {
+    min-height: 250px;
+  }
+
+  .newsletterForm {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero,
+  .atmosphere,
+  .featuredSection,
+  .collectionsSection,
+  .newsletterSection {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .heroContent,
+  .atmosphereContainer,
+  .featuredContainer,
+  .collectionsContainer,
+  .newsletterContainer {
+    padding: 0 1rem;
+  }
+}

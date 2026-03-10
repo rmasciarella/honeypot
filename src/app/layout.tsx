@@ -20,7 +20,7 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   title: "Honeypot Las Vegas",
   description:
-    "Modern storefront rebuild for Honeypot Las Vegas: crystals, ritual oils, herbs, candles, books, bracelets, and more.",
+    "Honeypot Las Vegas storefront for crystals, ritual oils, herbs, candles, books, bracelets, and more.",
 };
 
 export default function RootLayout({

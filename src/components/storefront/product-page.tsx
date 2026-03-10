@@ -6,8 +6,19 @@ import {
   type StorefrontProduct,
 } from "@/lib/storefront";
 
-import { AddToCartButton } from "./add-to-cart-button";
-import { ProductCard } from "./product-card";
+import { ProductGallery } from "./product-gallery";
+import { ProductPurchasePanel } from "./product-purchase-panel";
+import styles from "./product-page.module.css";
+
+const collectionProperties: Record<string, string[]> = {
+  bracelet: ["Daily ritual", "Wearable energy", "Giftable"],
+  selenite: ["Clarity", "Purification", "Reset"],
+  onyx: ["Grounding", "Protection", "Stability"],
+  "ritual-oils": ["Intention", "Ritual work", "Atmosphere"],
+  herbs: ["Botanical", "Ritual support", "Shelf staple"],
+  candles: ["Atmosphere", "Focus", "Intention"],
+  "free-form": ["Statement piece", "Display energy", "Collector shelf"],
+};
 
 export function ProductPage({
   product,
@@ -17,150 +28,179 @@ export function ProductPage({
   relatedProducts: StorefrontProduct[];
 }) {
   const collection = getPrimaryCollectionDefinition(product);
+  const properties =
+    (collection && collectionProperties[collection.slug]) ?? [
+      "Hand-selected",
+      "Storefront piece",
+      "Ritual object",
+    ];
 
   return (
     <main>
-      <section className="border-b border-white/8">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-white/46">
-            <Link href="/" className="transition hover:text-[var(--color-gold)]">
-              Home
-            </Link>
-            <span>/</span>
-            {collection ? (
-              <>
-                <Link
-                  href={`/collections/${collection.slug}`}
-                  className="transition hover:text-[var(--color-gold)]"
-                >
-                  {collection.title}
-                </Link>
-                <span>/</span>
-              </>
-            ) : null}
-            <span className="text-white/72">{product.title}</span>
-          </div>
-
-          <div className="grid gap-8 lg:grid-cols-[1.1fr,0.9fr]">
-            <div className="surface-panel overflow-hidden rounded-[34px]">
-              <div className="relative aspect-[4/4.4] bg-[linear-gradient(180deg,rgba(248,237,214,0.98),rgba(221,200,158,0.92))]">
-                {product.imageUrl ? (
-                  <Image
-                    src={product.imageUrl}
-                    alt={product.title}
-                    fill
-                    className="object-contain p-4 sm:p-6"
-                    sizes="(max-width: 1024px) 100vw, 54vw"
-                    priority
-                  />
-                ) : null}
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.38),transparent_30%),radial-gradient(circle_at_bottom_left,rgba(124,58,237,0.14),transparent_24%)]" />
-              </div>
-              {product.imageUrls.length > 1 ? (
-                <div className="grid grid-cols-4 gap-px border-t border-white/8 bg-white/8">
-                  {product.imageUrls.slice(0, 4).map((imageUrl) => (
-                    <div
-                      key={imageUrl}
-                      className="relative aspect-square overflow-hidden bg-[linear-gradient(180deg,rgba(246,234,205,0.96),rgba(221,200,158,0.92))]"
-                    >
-                      <Image
-                        src={imageUrl}
-                        alt={product.title}
-                        fill
-                        className="object-contain p-2"
-                        sizes="25vw"
-                      />
-                    </div>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-
-            <div className="space-y-6 lg:pt-4">
-              <div className="space-y-4">
-                {collection ? <p className="eyebrow-label">{collection.eyebrow}</p> : null}
-                <h1 className="font-heading text-[clamp(2.4rem,4.8vw,4.1rem)] leading-[0.95] text-white">
-                  {product.title}
-                </h1>
-                <div className="flex flex-wrap items-center gap-3">
-                  <p className="rounded-full border border-[var(--color-gold)]/20 bg-[var(--color-gold)]/10 px-4 py-2 text-xs uppercase tracking-[0.22em] text-[var(--color-gold)]">
-                    {product.priceLabel}
-                  </p>
-                  <span className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.18em] text-white/74">
-                    {product.productType || collection?.title || "Product"}
-                  </span>
-                </div>
-                <p className="max-w-[60ch] text-base leading-8 text-white/68">
-                  {product.description || product.excerpt}
-                </p>
-              </div>
-
-              <aside className="surface-panel rounded-[30px] p-6 lg:sticky lg:top-28">
-                <div className="grid gap-5">
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <article className="rounded-[20px] border border-white/8 bg-black/15 p-4">
-                      <p className="text-[11px] uppercase tracking-[0.24em] text-[var(--color-gold)]">
-                        Collection
-                      </p>
-                      <p className="mt-3 text-sm leading-7 text-white/72">
-                        {collection ? collection.title : "Featured product"}
-                      </p>
-                    </article>
-                    <article className="rounded-[20px] border border-white/8 bg-black/15 p-4">
-                      <p className="text-[11px] uppercase tracking-[0.24em] text-[var(--color-gold)]">
-                        Vendor
-                      </p>
-                      <p className="mt-3 text-sm leading-7 text-white/72">
-                        {product.vendor}
-                      </p>
-                    </article>
-                  </div>
-                  <article className="rounded-[20px] border border-white/8 bg-black/15 p-4">
-                    <p className="text-[11px] uppercase tracking-[0.24em] text-[var(--color-gold)]">
-                      Store note
-                    </p>
-                    <p className="mt-3 text-sm leading-7 text-white/72">
-                      {collection?.spotlight ??
-                        "A hand-selected piece from the Honeypot Las Vegas storefront."}
-                    </p>
-                  </article>
-                  <AddToCartButton
-                    fullWidth
-                    product={{
-                      handle: product.handle,
-                      title: product.title,
-                      priceCents: product.priceCents,
-                      priceLabel: product.priceLabel,
-                      imageUrl: product.imageUrl,
-                      collectionSlug: product.primaryCollectionSlug,
-                    }}
-                  />
-                </div>
-              </aside>
-            </div>
-          </div>
+      <div className="site-container">
+        <div className={styles.breadcrumb}>
+          <Link href="/" className="transition hover:text-[var(--color-amethyst-light)]">
+            Home
+          </Link>
+          <span>/</span>
+          {collection ? (
+            <>
+              <Link
+                href={`/collections/${collection.slug}`}
+                className="transition hover:text-[var(--color-amethyst-light)]"
+              >
+                {collection.title}
+              </Link>
+              <span>/</span>
+            </>
+          ) : null}
+          <span className="text-white/72">{product.title}</span>
         </div>
-      </section>
 
-      {relatedProducts.length > 0 ? (
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="mb-8 max-w-3xl space-y-3">
-            <p className="eyebrow-label">Related pieces</p>
-            <h2 className="font-heading text-[clamp(1.9rem,3.6vw,2.9rem)] leading-[0.98] text-white">
-              More from this part of the shop.
-            </h2>
-            <p className="text-base leading-8 text-white/64">
-              Related inventory should feel like a continuation shelf, not a hard
-              drop into another wall of generic cards.
+        <section className={styles.productHero}>
+          <ProductGallery
+            title={product.title}
+            imageUrls={product.imageUrls}
+            primaryImageUrl={product.imageUrl}
+          />
+
+          <div className={styles.productInfo}>
+            <div>
+              {collection ? <p className="eyebrow-label">{collection.eyebrow}</p> : null}
+              <h1 className={styles.productName}>{product.title}</h1>
+            </div>
+
+            <div className={styles.priceAndBadge}>
+              <span className={styles.productPrice}>{product.priceLabel}</span>
+              <span className={styles.collectionBadge}>
+                {collection?.title ?? product.productType ?? "Product"}
+              </span>
+            </div>
+
+            <p className={styles.productDescription}>
+              {product.description || product.excerpt}
             </p>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-            {relatedProducts.map((relatedProduct) => (
-              <ProductCard key={relatedProduct.handle} product={relatedProduct} />
-            ))}
+
+            <div className={styles.divider} />
+
+            <div className={styles.infoGrid}>
+              <article className={styles.infoItem}>
+                <div className={styles.infoLabel}>Collection</div>
+                <div className={styles.infoValue}>
+                  {collection ? collection.title : "Featured product"}
+                </div>
+              </article>
+              <article className={styles.infoItem}>
+                <div className={styles.infoLabel}>Vendor</div>
+                <div className={styles.infoValue}>{product.vendor}</div>
+              </article>
+            </div>
+
+            <article className={styles.storeNote}>
+              <div className={styles.infoLabel}>Store Note</div>
+              <div className={styles.infoValue}>
+                {collection?.spotlight ??
+                  "A hand-selected piece from the Honeypot Las Vegas storefront."}
+              </div>
+            </article>
+
+            <article className={styles.propertiesSection}>
+              <div className={styles.infoLabel}>Crystal Properties</div>
+              <div className={styles.propertiesTags}>
+                {properties.map((property) => (
+                  <span key={property} className={styles.propertyTag}>
+                    {property}
+                  </span>
+                ))}
+              </div>
+            </article>
+
+            <div className={styles.purchasePanel}>
+              <ProductPurchasePanel
+                product={{
+                  handle: product.handle,
+                  title: product.title,
+                  priceCents: product.priceCents,
+                  priceLabel: product.priceLabel,
+                  imageUrl: product.imageUrl,
+                  collectionSlug: product.primaryCollectionSlug,
+                }}
+              />
+            </div>
           </div>
         </section>
-      ) : null}
+
+        <section className={styles.productDetails}>
+          <div className={styles.accordion}>
+            <details className={styles.accordionItem} open>
+              <summary className={styles.accordionSummary}>Description</summary>
+              <div className={styles.accordionBody}>
+                {product.description || product.excerpt}
+              </div>
+            </details>
+
+            <details className={styles.accordionItem}>
+              <summary className={styles.accordionSummary}>Shipping & Returns</summary>
+              <div className={styles.accordionBody}>
+                Orders ship within 2 to 3 business days from the Las Vegas storefront.
+                Free shipping applies to orders over $75. Local pickup remains available,
+                and returns are accepted within 14 days if the item is unused and in its
+                original condition.
+              </div>
+            </details>
+
+            <details className={styles.accordionItem}>
+              <summary className={styles.accordionSummary}>Collection Context</summary>
+              <div className={styles.accordionBody}>
+                {collection?.blurb ??
+                  "This piece is part of the live Honeypot Las Vegas storefront inventory."}
+              </div>
+            </details>
+          </div>
+        </section>
+
+        {relatedProducts.length > 0 ? (
+          <section className={styles.relatedSection}>
+            <p className="eyebrow-label">Related Pieces</p>
+            <h2 className={styles.relatedTitle}>More from this part of the shop.</h2>
+            <p className={styles.relatedSubtitle}>
+              Related inventory should feel like a continuation shelf.
+            </p>
+
+            <div className={styles.relatedGrid}>
+              {relatedProducts.map((relatedProduct) => {
+                const relatedCollection = getPrimaryCollectionDefinition(relatedProduct);
+                return (
+                  <Link
+                    key={relatedProduct.handle}
+                    href={`/products/${relatedProduct.handle}`}
+                    className={styles.relatedCard}
+                  >
+                    <div className={styles.relatedCardImage}>
+                      {relatedProduct.imageUrl ? (
+                        <Image
+                          src={relatedProduct.imageUrl}
+                          alt={relatedProduct.title}
+                          fill
+                          className="object-contain p-4"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                        />
+                      ) : null}
+                    </div>
+                    <div className={styles.relatedCardInfo}>
+                      <div className={styles.relatedCardName}>{relatedProduct.title}</div>
+                      <div className={styles.relatedCardPrice}>{relatedProduct.priceLabel}</div>
+                      <div className={styles.relatedCardMeta}>
+                        {relatedCollection?.title ?? relatedProduct.productType ?? "Product"}
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        ) : null}
+      </div>
     </main>
   );
 }

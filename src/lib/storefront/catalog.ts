@@ -28,10 +28,10 @@ export const storeInfo = {
     "Hand-selected crystals, ritual pieces, and jewelry from the Las Vegas storefront.",
   heroTitle: "A jewel-box storefront for crystal work, ritual practice, and daily adornment.",
   heroSubtitle:
-    "The original shop is charming but generic. This rebuild keeps the same inventory and metaphysical energy while turning the experience into something cinematic, clear, and premium.",
-  welcomeHeading: "Welcome to our online shop!",
+    "Hand-selected crystals, ritual goods, and wearable pieces from the Arts District shop floor.",
+  welcomeHeading: "Step into the Las Vegas shop.",
   welcomeCopy:
-    "All material in the physical and online shop is hand selected. The inventory ranges from bracelets and carved stones to candles, herbs, books, ritual oils, and mystery boxes.",
+    "The online catalog follows the same mix of bracelets, carved stones, ritual oils, herbs, candles, books, and gift pieces available inside the store.",
   addressLines: ["1417 S. Main St", "Las Vegas, NV 89104"],
   hours: [
     "Sunday · 11 AM to 9 PM",
@@ -198,4 +198,3 @@ export const categoryNavigation = collectionDefinitions.filter(
 export function getCollectionDefinition(slug: string) {
   return collectionDefinitionMap.get(slug);
 }
-

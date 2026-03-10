@@ -40,11 +40,11 @@ export function AddToCartButton({
       } ${
         compact
           ? "px-3 py-2 text-[11px] tracking-[0.18em]"
-          : "px-5 py-3 text-sm tracking-[0.22em]"
+          : "px-5 py-3 text-[11px] tracking-[0.18em]"
       } ${
         justAdded
           ? "border-emerald-400/50 bg-emerald-400/15 text-white"
-          : "border-white/10 bg-[var(--color-gold)] text-[var(--color-bg-app)] hover:-translate-y-0.5 hover:bg-[var(--color-gold-hover)]"
+          : "border-transparent bg-[var(--color-gold)] text-[var(--color-bg-app)] hover:-translate-y-0.5 hover:bg-[var(--color-gold-hover)]"
       }`}
       aria-live="polite"
     >

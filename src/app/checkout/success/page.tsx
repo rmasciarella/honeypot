@@ -8,7 +8,7 @@ import { getAllProducts } from "@/lib/storefront";
 
 export const metadata: Metadata = {
   title: "Checkout Success | Honeypot Las Vegas",
-  description: "Stripe checkout success state for the Honeypot Las Vegas storefront.",
+  description: "Payment confirmation and order summary for Honeypot Las Vegas checkout.",
 };
 
 export const dynamic = "force-dynamic";
@@ -48,7 +48,7 @@ export default async function CheckoutSuccessPage({
   return (
     <StorefrontShell
       products={allProducts}
-      announcement="Stripe returned a successful checkout session."
+      announcement="Payment received. Your order is being prepared."
     >
       <ClearCartOnMount />
       <main className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
@@ -60,8 +60,8 @@ export default async function CheckoutSuccessPage({
             Checkout is complete.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-8 text-white/68">
-            Stripe confirmed the payment flow. Order fulfillment should be driven by
-            the webhook handler, not only this redirect page.
+            Your payment has been confirmed. A summary is shown below while the
+            order is processed and prepared for fulfillment.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <article className="rounded-[24px] border border-white/10 bg-white/5 p-5">

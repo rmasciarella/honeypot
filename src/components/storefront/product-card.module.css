@@ -1,0 +1,142 @@
+.productCard {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border-default);
+  border-radius: 24px;
+  background: linear-gradient(180deg, var(--color-bg-surface), var(--color-bg-sunken));
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+}
+
+.productCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(124, 58, 237, 0.4);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.3);
+}
+
+.imageLink {
+  display: block;
+}
+
+.productImage {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(243, 231, 200, 0.98), rgba(216, 194, 148, 0.92));
+}
+
+.productImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.24), transparent 30%),
+    linear-gradient(180deg, rgba(10, 10, 15, 0), rgba(10, 10, 15, 0.28));
+  pointer-events: none;
+}
+
+.productImageInner {
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.productCard:hover .productImageInner {
+  transform: scale(1.03);
+}
+
+.fallbackLabel {
+  position: absolute;
+  inset: auto 20px 20px;
+  max-width: 8ch;
+  font-family: var(--font-heading), serif;
+  font-size: 2rem;
+  line-height: 0.94;
+  color: #21180f;
+  z-index: 1;
+}
+
+.productPrice {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  border-radius: 999px;
+  background: rgba(10, 10, 15, 0.72);
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.productContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}
+
+.collectionLabel {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-amethyst-light);
+}
+
+.productName {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-family: var(--font-heading), serif;
+  font-size: clamp(1.65rem, 2.2vw, 2.15rem);
+  line-height: 0.96;
+  color: var(--color-text-primary);
+}
+
+.productDescription {
+  display: -webkit-box;
+  min-height: 4.5rem;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(184, 176, 200, 0.82);
+}
+
+.productActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: auto;
+}
+
+.productActionView {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  transition: all 0.2s ease;
+}
+
+.productActionView:hover {
+  border-color: rgba(124, 58, 237, 0.34);
+  background: rgba(255, 255, 255, 0.08);
+}

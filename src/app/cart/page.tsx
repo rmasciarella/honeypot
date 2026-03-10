@@ -6,7 +6,7 @@ import { featuredHomeHandles, getAllProducts, getFeaturedProducts } from "@/lib/
 
 export const metadata: Metadata = {
   title: "Cart | Honeypot Las Vegas",
-  description: "Modern cart experience for the Honeypot Las Vegas storefront rebuild.",
+  description: "Review the pieces you have selected before continuing to checkout.",
 };
 
 export default async function CartRoute() {
@@ -18,7 +18,7 @@ export default async function CartRoute() {
   return (
     <StorefrontShell
       products={allProducts}
-      announcement="Cart rebuilt with better browsing continuity and cleaner review states."
+      announcement="Review your selected pieces before checkout."
     >
       <CartPage recommendedProducts={featuredProducts.slice(0, 4)} />
     </StorefrontShell>
