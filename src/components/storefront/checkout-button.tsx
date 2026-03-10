@@ -10,7 +10,7 @@ export function CheckoutButton() {
   const [isPending, startTransition] = useTransition();
 
   return (
-    <div className="mt-8">
+    <div>
       <button
         type="button"
         disabled={items.length === 0 || isPending}
@@ -50,14 +50,10 @@ export function CheckoutButton() {
             }
           });
         }}
-        className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[var(--color-gold)] px-6 text-sm font-semibold uppercase tracking-[0.2em] text-[var(--color-bg-app)] disabled:cursor-not-allowed disabled:bg-[var(--color-gold)]/30 disabled:text-white/70"
+        className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[var(--color-gold)] px-6 text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--color-bg-app)] transition-all duration-200 hover:bg-[var(--color-gold-hover)] hover:-translate-y-px hover:shadow-[0_8px_28px_rgba(212,168,83,0.2)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-none"
       >
-        {isPending ? "Redirecting to Stripe..." : "Secure Checkout"}
+        {isPending ? "Redirecting..." : "Secure Checkout"}
       </button>
-      <p className="mt-3 text-xs leading-6 text-white/55">
-        Stripe-hosted checkout keeps card handling out of this app and uses the
-        server-validated cart total.
-      </p>
       {errorMessage ? (
         <p className="mt-3 text-sm leading-6 text-rose-300">{errorMessage}</p>
       ) : null}

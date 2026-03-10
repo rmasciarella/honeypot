@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import type { CollectionDefinition } from "@/lib/storefront/catalog";
 
@@ -16,51 +16,65 @@ interface SearchItem {
   collectionTitle: string;
 }
 
+/* ─── Icons ─── */
+
+function HexIcon() {
+  return (
+    <svg viewBox="0 0 28 32" fill="none">
+      <path
+        d="M14 1L26.5 8.5V23.5L14 31L1.5 23.5V8.5L14 1Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        fill="none"
+      />
+      <path
+        d="M14 8L21 12V20L14 24L7 20V12L14 8Z"
+        stroke="currentColor"
+        strokeWidth="1"
+        opacity="0.4"
+        fill="none"
+      />
+    </svg>
+  );
+}
+
 function SearchIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <circle cx="11" cy="11" r="8" />
-      <path d="m21 21-4.35-4.35" />
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <circle cx="8.5" cy="8.5" r="6" />
+      <path d="M13 13l4.5 4.5" strokeLinecap="round" />
     </svg>
   );
 }
 
 function CartIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <circle cx="9" cy="21" r="1" />
-      <circle cx="20" cy="21" r="1" />
-      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-    </svg>
-  );
-}
-
-function StarIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-    </svg>
-  );
-}
-
-function MenuIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M3 6h18" />
-      <path d="M3 12h18" />
-      <path d="M3 18h18" />
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <path d="M5 1L3 5v12a1 1 0 001 1h12a1 1 0 001-1V5l-2-4H5z" />
+      <path d="M3 5h14" />
+      <path d="M13 8a3 3 0 01-6 0" />
     </svg>
   );
 }
 
 function CloseIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <path d="M15 5L5 15" strokeLinecap="round" />
+      <path d="M5 5l10 10" strokeLinecap="round" />
     </svg>
   );
 }
+
+function ArrowRightIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/* ─── Header ─── */
 
 export function HeaderClient({
   collections,
@@ -74,223 +88,267 @@ export function HeaderClient({
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+    const onScroll = () => setIsScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+  /* Lock body scroll when overlays are open */
+  useEffect(() => {
+    if (isMenuOpen || isSearchOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMenuOpen, isSearchOpen]);
+
+  /* Focus search input when overlay opens */
+  useEffect(() => {
+    if (isSearchOpen) {
+      requestAnimationFrame(() => searchInputRef.current?.focus());
+    }
+  }, [isSearchOpen]);
+
+  /* Close on Escape */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsSearchOpen(false);
+        setIsMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const closeSearch = useCallback(() => {
+    setIsSearchOpen(false);
+    setQuery("");
   }, []);
 
   const filteredItems = useMemo(() => {
-    const trimmedQuery = query.trim().toLowerCase();
-
-    if (trimmedQuery.length === 0) {
-      return searchItems.slice(0, 8);
-    }
-
+    const q = query.trim().toLowerCase();
+    if (q.length === 0) return searchItems.slice(0, 6);
     return searchItems
-      .filter((item) => {
-        return (
-          item.title.toLowerCase().includes(trimmedQuery) ||
-          item.collectionTitle.toLowerCase().includes(trimmedQuery)
-        );
-      })
-      .slice(0, 8);
+      .filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.collectionTitle.toLowerCase().includes(q)
+      )
+      .slice(0, 6);
   }, [query, searchItems]);
 
   return (
     <>
+      {/* ── Main Header Bar ── */}
       <header
-        className={`sticky top-0 z-50 border-b transition duration-300 ${
-          isScrolled
-            ? "border-white/8 bg-[rgba(10,10,15,0.9)] backdrop-blur-xl"
-            : "border-white/6 bg-[rgba(10,10,15,0.72)] backdrop-blur-md"
-        }`}
+        className="header-bar"
+        data-scrolled={isScrolled ? "" : undefined}
       >
         <div className="site-container">
-          <div className="flex items-center justify-between gap-4 py-4">
-            <div className="flex items-center gap-3 lg:min-w-[210px]">
+          <div className="header-inner">
+            {/* Left: Mobile menu + Logo */}
+            <div className="header-left">
               <button
                 type="button"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white md:hidden"
+                className="header-icon-btn menu-toggle"
                 onClick={() => setIsMenuOpen(true)}
                 aria-label="Open navigation"
               >
-                <span className="h-5 w-5">
-                  <MenuIcon />
+                <span className="menu-bars">
+                  <span />
+                  <span />
                 </span>
               </button>
 
-              <Link href="/" className="flex items-center gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[linear-gradient(135deg,rgba(124,58,237,0.22),rgba(212,168,83,0.08))] text-[var(--color-amethyst-light)]">
-                  <span className="h-5 w-5">
-                    <StarIcon />
-                  </span>
+              <Link href="/" className="header-logo">
+                <span className="header-logo-hex">
+                  <HexIcon />
                 </span>
-                <span className="flex flex-col">
-                  <span className="font-heading text-[1.75rem] leading-none text-white">
-                    Honeypot
-                  </span>
-                  <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/46">
-                    Las Vegas
-                  </span>
+                <span className="header-logo-text">
+                  <span className="header-logo-name">Honeypot</span>
+                  <span className="header-logo-sub">Las Vegas</span>
                 </span>
               </Link>
             </div>
 
-            <nav className="hidden flex-1 items-center justify-center gap-7 text-[12px] font-medium uppercase tracking-[0.16em] text-white/68 lg:flex">
-              {collections.slice(0, 6).map((collection) => (
+            {/* Center: Desktop nav */}
+            <nav className="header-nav">
+              {collections.slice(0, 6).map((c) => (
                 <Link
-                  key={collection.slug}
-                  href={`/collections/${collection.slug}`}
-                  className="transition hover:text-[var(--color-amethyst-light)]"
+                  key={c.slug}
+                  href={`/collections/${c.slug}`}
+                  className="header-nav-link"
                 >
-                  {collection.title}
+                  {c.title}
                 </Link>
               ))}
             </nav>
 
-            <div className="flex items-center gap-2 lg:min-w-[210px] lg:justify-end">
+            {/* Right: Search + Cart */}
+            <div className="header-actions">
               <button
                 type="button"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/82 md:h-10 md:w-auto md:gap-1.5 md:px-3.5 md:text-[10px] md:uppercase md:tracking-[0.12em]"
+                className="header-icon-btn"
                 onClick={() => setIsSearchOpen(true)}
-                aria-label="Search"
+                aria-label="Search products"
               >
-                <span className="h-4 w-4 shrink-0">
+                <span className="header-icon">
                   <SearchIcon />
                 </span>
-                <span className="hidden md:inline">Search</span>
               </button>
-              <Link
-                href="/cart"
-                className="inline-flex h-10 min-w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] px-2.5 text-white md:min-w-0 md:gap-1.5 md:px-3.5 md:text-[10px] md:uppercase md:tracking-[0.12em]"
-                aria-label={`Cart with ${itemCount} items`}
-              >
-                <span className="h-4 w-4 shrink-0">
+
+              <Link href="/cart" className="header-cart-btn" aria-label={`Cart with ${itemCount} items`}>
+                <span className="header-icon">
                   <CartIcon />
                 </span>
-                <span className="hidden md:inline">Cart</span>
-                <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-[var(--color-gold)] px-1.5 py-0.5 text-[9px] font-semibold leading-none text-[var(--color-bg-app)]">
-                  {itemCount}
-                </span>
+                {itemCount > 0 && (
+                  <span className="header-cart-count">{itemCount}</span>
+                )}
               </Link>
             </div>
           </div>
         </div>
       </header>
 
-      {isMenuOpen ? (
-        <div className="fixed inset-0 z-[70] bg-[rgba(10,10,15,0.9)] backdrop-blur-lg md:hidden">
-          <div className="ml-auto flex h-full w-full max-w-sm flex-col border-l border-white/8 bg-[linear-gradient(180deg,rgba(20,20,25,0.98),rgba(10,10,15,0.98))] p-6">
-            <div className="flex items-center justify-between">
-              <p className="font-heading text-4xl text-white">Browse</p>
-              <button
-                type="button"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white"
-                onClick={() => setIsMenuOpen(false)}
-                aria-label="Close navigation"
-              >
-                <span className="h-5 w-5">
-                  <CloseIcon />
+      {/* ── Mobile Navigation Drawer ── */}
+      {isMenuOpen && (
+        <div
+          className="nav-overlay"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsMenuOpen(false);
+          }}
+        >
+          <div className="nav-drawer">
+            <div className="nav-drawer-head">
+              <div className="nav-drawer-brand">
+                <span className="nav-drawer-hex">
+                  <HexIcon />
                 </span>
-              </button>
-            </div>
-
-            <div className="mt-8 grid gap-3">
-              {collections.map((collection) => (
-                <Link
-                  key={collection.slug}
-                  href={`/collections/${collection.slug}`}
-                  className="rounded-[18px] border border-white/8 bg-white/[0.03] px-4 py-4 text-sm uppercase tracking-[0.18em] text-white/78"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {collection.title}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      ) : null}
-
-      {isSearchOpen ? (
-        <div className="fixed inset-0 z-[80] bg-[rgba(10,10,15,0.88)] px-4 py-6 backdrop-blur-xl sm:px-6">
-          <div className="mx-auto max-w-4xl rounded-[32px] border border-white/10 bg-[linear-gradient(180deg,rgba(20,20,25,0.98),rgba(10,10,15,0.98))] p-6 shadow-[0_30px_120px_rgba(0,0,0,0.45)]">
-            <div className="flex items-start justify-between gap-4">
-              <div className="space-y-2">
-                <p className="eyebrow-label">Search the catalog</p>
-                <h2 className="font-heading text-[clamp(2rem,4vw,3rem)] leading-[0.94] text-white">
-                  Find a stone, ritual oil, herb, or candle fast.
-                </h2>
+                <span className="nav-drawer-title">Honeypot</span>
               </div>
               <button
                 type="button"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white"
-                onClick={() => setIsSearchOpen(false)}
-                aria-label="Close search"
+                className="header-icon-btn"
+                onClick={() => setIsMenuOpen(false)}
+                aria-label="Close navigation"
               >
-                <span className="h-5 w-5">
+                <span className="header-icon">
                   <CloseIcon />
                 </span>
               </button>
             </div>
 
-            <label className="mt-6 block">
-              <span className="sr-only">Search products</span>
-              <input
-                autoFocus
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search amethyst, candles, herbs, books..."
-                className="shop-input"
-              />
-            </label>
+            <nav className="nav-drawer-links">
+              {collections.map((c, i) => (
+                <Link
+                  key={c.slug}
+                  href={`/collections/${c.slug}`}
+                  className="nav-drawer-link"
+                  style={{ animationDelay: `${60 + i * 40}ms` }}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  <span className="nav-drawer-link-title">{c.title}</span>
+                  <span className="nav-drawer-link-arrow">
+                    <ArrowRightIcon />
+                  </span>
+                </Link>
+              ))}
+            </nav>
 
-            <div className="mt-6 grid gap-3">
+            <div className="nav-drawer-footer">
+              <Link
+                href="/cart"
+                className="nav-drawer-cart"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                View Cart
+                {itemCount > 0 && (
+                  <span className="header-cart-count">{itemCount}</span>
+                )}
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Search Overlay ── */}
+      {isSearchOpen && (
+        <div
+          className="search-overlay"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeSearch();
+          }}
+        >
+          <div className="search-panel">
+            <div className="search-panel-head">
+              <div className="search-input-wrap">
+                <span className="search-input-icon">
+                  <SearchIcon />
+                </span>
+                <input
+                  ref={searchInputRef}
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search crystals, oils, herbs..."
+                  className="search-input"
+                  type="search"
+                />
+              </div>
+              <button
+                type="button"
+                className="search-close-btn"
+                onClick={closeSearch}
+              >
+                Esc
+              </button>
+            </div>
+
+            <div className="search-results">
               {filteredItems.length > 0 ? (
-                filteredItems.map((item) => (
+                filteredItems.map((item, i) => (
                   <Link
                     key={item.handle}
                     href={`/products/${item.handle}`}
-                    className="grid grid-cols-[72px,1fr,auto] items-center gap-4 rounded-[22px] border border-white/8 bg-white/[0.03] p-3 transition hover:border-[var(--color-amethyst-light)]/34 hover:bg-white/[0.06]"
-                    onClick={() => setIsSearchOpen(false)}
+                    className="search-result-item"
+                    style={{ animationDelay: `${i * 30}ms` }}
+                    onClick={closeSearch}
                   >
-                    <div className="relative h-[72px] w-[72px] overflow-hidden rounded-[18px] border border-white/10 bg-[linear-gradient(180deg,rgba(243,231,200,0.96),rgba(216,194,148,0.92))]">
-                      {item.imageUrl ? (
+                    <div className="search-result-img">
+                      {item.imageUrl && (
                         <Image
                           src={item.imageUrl}
                           alt={item.title}
                           fill
                           className="object-cover"
-                          sizes="72px"
+                          sizes="56px"
                         />
-                      ) : null}
+                      )}
                     </div>
-                    <div className="min-w-0">
-                      <p className="truncate font-heading text-[1.8rem] leading-none text-white">
-                        {item.title}
-                      </p>
-                      <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-white/46">
+                    <div className="search-result-info">
+                      <p className="search-result-name">{item.title}</p>
+                      <p className="search-result-collection">
                         {item.collectionTitle}
                       </p>
                     </div>
-                    <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-gold)]">
-                      {item.priceLabel}
-                    </p>
+                    <p className="search-result-price">{item.priceLabel}</p>
                   </Link>
                 ))
               ) : (
-                <div className="rounded-[24px] border border-dashed border-white/10 bg-white/[0.03] p-6 text-center">
-                  <p className="eyebrow-label">
-                    {query.trim().length > 0 ? "No matches" : "Ready to search"}
+                <div className="search-empty">
+                  <p className="search-empty-label">
+                    {query.trim() ? "No results found" : "Start typing to search"}
                   </p>
-                  <p className="mt-3 text-sm leading-7 text-white/62">
-                    {query.trim().length > 0
-                      ? "Try a collection name like bracelets, candles, or herbs."
+                  <p className="search-empty-hint">
+                    {query.trim()
+                      ? "Try a different term like bracelets, candles, or selenite."
                       : "Search by product name or collection."}
                   </p>
                 </div>
@@ -298,7 +356,7 @@ export function HeaderClient({
             </div>
           </div>
         </div>
-      ) : null}
+      )}
     </>
   );
 }

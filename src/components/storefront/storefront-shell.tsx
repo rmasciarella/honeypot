@@ -23,12 +23,12 @@ export function StorefrontShell({
   const searchItems = getSearchIndex(products);
   const instagramUrl = `https://www.instagram.com/${storeInfo.instagramHandle.replace(/^@/, "")}/`;
   const currentYear = new Date().getFullYear();
-  const browseLeft = navigation.filter((_, index) => index % 2 === 0);
-  const browseRight = navigation.filter((_, index) => index % 2 === 1);
 
   return (
     <div className="min-h-screen bg-[var(--color-bg-app)] text-[var(--color-text-primary)]">
-      <div className="border-b border-white/8 bg-[linear-gradient(90deg,rgba(212,168,83,0.12),rgba(124,58,237,0.12))] px-4 py-3 text-center text-[11px] uppercase tracking-[0.14em] text-[var(--color-gold)]">
+      {/* ── Announcement Strip ── */}
+      <div className="announcement-strip">
+        <span className="announcement-dot" />
         {announcement}
       </div>
 
@@ -36,51 +36,45 @@ export function StorefrontShell({
 
       {children}
 
-      <footer className="border-t border-white/8 bg-[linear-gradient(180deg,rgba(17,17,23,0.98),rgba(10,10,15,1))]">
-        <div className="site-container py-16">
-          <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-4">
-            <div>
-              <p className="eyebrow-label">Honeypot Las Vegas</p>
-              <h2 className="mt-3 font-heading text-[clamp(2rem,3.6vw,3rem)] leading-[0.96] text-white">
-                Hand-selected crystals and ritual objects from the Arts District storefront.
-              </h2>
-              <p className="mt-4 max-w-[32ch] text-sm leading-7 text-white/64">
-                Built around the live catalog with better browsing, clearer product focus,
-                and a direct path into checkout.
-              </p>
+      {/* ── Footer ── */}
+      <footer className="site-footer">
+        {/* Top: Brand + Decorative Rule */}
+        <div className="site-container">
+          <div className="footer-top">
+            <div className="footer-brand">
+              <p className="footer-brand-name">Honeypot</p>
+              <p className="footer-brand-sub">Las Vegas</p>
             </div>
+            <div className="footer-tagline">
+              <p>Hand-selected crystals, ritual pieces, and&nbsp;jewelry</p>
+              <p>from the Arts District storefront.</p>
+            </div>
+          </div>
 
-            <div>
-              <h3 className="font-heading text-2xl text-white">Browse</h3>
-              <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2 text-sm leading-7 text-white/64">
-                <div className="grid gap-2">
-                  {browseLeft.map((collection) => (
-                    <Link
-                      key={collection.slug}
-                      href={`/collections/${collection.slug}`}
-                      className="transition hover:text-[var(--color-amethyst-light)]"
-                    >
-                      {collection.title}
-                    </Link>
-                  ))}
-                </div>
-                <div className="grid gap-2">
-                  {browseRight.map((collection) => (
-                    <Link
-                      key={collection.slug}
-                      href={`/collections/${collection.slug}`}
-                      className="transition hover:text-[var(--color-amethyst-light)]"
-                    >
-                      {collection.title}
-                    </Link>
-                  ))}
-                </div>
+          <div className="footer-rule">
+            <span className="footer-rule-diamond" />
+          </div>
+
+          {/* Middle: Info Columns */}
+          <div className="footer-columns">
+            <div className="footer-col">
+              <h3 className="footer-col-heading">Browse</h3>
+              <div className="footer-browse-grid">
+                {navigation.map((c) => (
+                  <Link
+                    key={c.slug}
+                    href={`/collections/${c.slug}`}
+                    className="footer-link"
+                  >
+                    {c.title}
+                  </Link>
+                ))}
               </div>
             </div>
 
-            <div>
-              <h3 className="font-heading text-2xl text-white">Connect</h3>
-              <div className="mt-4 space-y-2 text-sm leading-7 text-white/64">
+            <div className="footer-col">
+              <h3 className="footer-col-heading">Visit</h3>
+              <div className="footer-info-lines">
                 {storeInfo.addressLines.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
@@ -88,41 +82,38 @@ export function StorefrontShell({
                   href={instagramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="block transition hover:text-[var(--color-amethyst-light)]"
+                  className="footer-link footer-instagram"
                 >
-                  Instagram {storeInfo.instagramHandle}
+                  {storeInfo.instagramHandle}
                 </a>
-                <Link href="/cart" className="block transition hover:text-[var(--color-amethyst-light)]">
-                  View cart
-                </Link>
               </div>
             </div>
 
-            <div>
-              <h3 className="font-heading text-2xl text-white">Hours</h3>
-              <div className="mt-4 space-y-2 text-sm leading-7 text-white/64">
+            <div className="footer-col">
+              <h3 className="footer-col-heading">Hours</h3>
+              <div className="footer-info-lines">
                 {storeInfo.hours.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
-                <p className="pt-2 text-[12px] uppercase tracking-[0.18em] text-white/38">
-                  Secure checkout via Stripe
-                </p>
               </div>
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col gap-4 border-t border-white/8 pt-6 text-[11px] uppercase tracking-[0.16em] text-white/42 xl:flex-row xl:items-center xl:justify-between">
-            <p>{currentYear} Honeypot Las Vegas. All rights reserved.</p>
-            <div className="flex flex-wrap gap-3">
+          {/* Bottom Bar */}
+          <div className="footer-bottom">
+            <p className="footer-copyright">
+              {currentYear} Honeypot Las Vegas
+            </p>
+            <div className="footer-payments">
               <span>Visa</span>
-              <span>·</span>
+              <span className="footer-dot">·</span>
               <span>Mastercard</span>
-              <span>·</span>
+              <span className="footer-dot">·</span>
               <span>Apple Pay</span>
-              <span>·</span>
+              <span className="footer-dot">·</span>
               <span>Shop Pay</span>
             </div>
-            <p>{storeInfo.addressLines.join(", ")}</p>
+            <p className="footer-stripe">Secure checkout via Stripe</p>
           </div>
         </div>
       </footer>
